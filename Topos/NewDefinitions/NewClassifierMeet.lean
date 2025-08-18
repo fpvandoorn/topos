@@ -1,6 +1,8 @@
 import Topos.NewDefinitions.NewPowerOperations
+import Topos.NewDefinitions.NewColimits
+import Mathlib.CategoryTheory.Subobject.Lattice
 
-open CategoryTheory Category Limits Functor IsPullback MonoidalCategory CartesianMonoidalCategory Classifier PowerObject
+open CategoryTheory Category Limits Image Functor IsPullback MonoidalCategory CartesianMonoidalCategory Classifier PowerObject Subobject
 
 universe u v
 
@@ -75,6 +77,24 @@ lemma meet_comp {X S₀ S₁ : C} (s₀ : S₀ ⟶ S₁) (s₁ : S₁ ⟶ X) [Mo
   · simp
   · simp
 }
+
+variable {C : Type u} [Category.{v} C] [CartesianMonoidalCategory C] [Topos C]
+
+noncomputable def join_morph : image (coprod.desc ((t_ : (𝟙_ C) ⟶ Ω) ⊗ 𝟙 Ω) (𝟙 Ω ⊗ t_)) ⟶ Ω ⊗ Ω := (image.ι (coprod.desc ((t_ : 𝟙_ C ⟶ Ω) ⊗ (𝟙 Ω)) ((𝟙 Ω) ⊗ (t_ : 𝟙_ C ⟶ Ω))))
+
+instance join_mono : Mono (join_morph : image (coprod.desc ((t_ : (𝟙_ C) ⟶ Ω) ⊗ 𝟙 Ω) (𝟙 Ω ⊗ t_)) ⟶ Ω ⊗ Ω) := instMonoι (coprod.desc ((t_ : 𝟙_ C ⟶ Ω) ⊗ (𝟙 Ω)) ((𝟙 Ω) ⊗ (t_ : 𝟙_ C ⟶ Ω)))
+
+noncomputable def join : (Ω : C) ⊗ (Ω : C) ⟶ (Ω : C) := χ_ join_morph
+
+noncomputable def imp_morph := equalizer.ι (meet : _ ⟶ (Ω : C)) (fst _ _)
+
+instance imp_mono : Mono (imp_morph : equalizer (meet :  _ ⟶ (Ω : C)) (fst _ _) ⟶ _) := equalizer.ι_mono
+
+noncomputable def imp : (Ω : C) ⊗ (Ω : C) ⟶ (Ω : C) := χ_ imp_morph
+
+noncomputable def f_ [Mono (initial.to (𝟙_ C))] : (𝟙_ C) ⟶ Ω := χ_ (initial.to (𝟙_ C))
+
+noncomputable def pneg [Mono (initial.to (𝟙_ C))] : (Ω : C) ⟶ (Ω : C) := χ_ (f_)
 
 end Classifier
 

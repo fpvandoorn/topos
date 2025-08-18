@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2024 Charlie Conneen. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Charlie Conneen, Johannes Folttmann
+-/
+
 import Mathlib.CategoryTheory.Monoidal.Cartesian.Basic
 import Mathlib.CategoryTheory.Opposites
 import Topos.NewDefinitions.NewClassifier

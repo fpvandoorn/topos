@@ -1,4 +1,4 @@
-import Mathlib.CategoryTheory.Monoidal.Cartesian.Over
+import Mathlib.CategoryTheory.Comma.Over.Basic
 import Topos.HelpfulCategoryTheory.IsEqualizer
 
 namespace CategoryTheory
@@ -49,7 +49,6 @@ lemma Over.equalizerOver_IsEqualizer : IsEqualizer (equalizerOver.ι f g) f g wh
   }
 
 
---Todo: Get HasEqualizer from IsEqualizer
 instance Over.HasEqualizer_of_HasEqualizer_left : HasEqualizer f g :=
   IsEqualizer.HasEqualizer_of_IsEqualizer (equalizerOver_IsEqualizer f g)
 

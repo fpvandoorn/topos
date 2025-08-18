@@ -1,6 +1,7 @@
 import Mathlib.CategoryTheory.Monoidal.Cartesian.Over
 import Topos.NewDefinitions.NewClassifierMeet
 import Topos.NewDefinitions.NewTopos
+import Topos.NewDefinitions.NewExponentials
 import Topos.HelpfulCategoryTheory.OverLimits
 import Topos.HelpfulCategoryTheory.CartesianMonoidalCategoryAdditions
 import Topos.HelpfulCategoryTheory.PullbackProd
@@ -227,3 +228,18 @@ instance powerObject : PowerObject A where
   transpose {B : Over X} (f : A ⊗ B ⟶ Ω) := powObj_transpose f
   comm {B : Over X} (f : A ⊗ B ⟶ Ω) := by rw [powObj_transposeInv_naturality, comp_id, powObj_transpose_left_inv]
   uniq {B} {f} {hat'} (h) := by rw [← h, powObj_transposeInv_naturality, powObj_transpose_right_inv, comp_id]
+
+
+instance chosenPowerObjects : ChosenPowerObjects (Over X) :=
+  { powerObject := fun _ ↦ powerObject }
+
+
+variable {C : Type u} [Category.{v} C] [CartesianMonoidalCategory C] [Topos C] (X : C)
+
+instance hasFiniteLimits : HasFiniteLimits (Over X) :=
+  hasFiniteLimits_of_hasEqualizers_and_finite_products
+
+instance cartesianClosed : CartesianClosed (Over X) :=
+  ChosenPowerObjects.cartesianClosed
+
+instance topos : Topos (Over X) := sorry

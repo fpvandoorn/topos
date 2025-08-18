@@ -67,4 +67,13 @@ lemma powerOver.transpose_equalizer_condition {B : Over X} (f : (A ⨯_P B) ⟶ 
 def powerOver.transpose' {B : Over X} (f : (A ⨯_P B) ⟶ classifierOver.Ω HasClassifier.exists_classifier.some) : B ⟶ pow A :=
   homMk (equalizer.lift (prod.lift ((χ_ (transpose_subobject A f))^) B.hom) (transpose_equalizer_condition A f))
 
+/-
 lemma powerOver.comm' {B : Over X} (f : (A ⨯_P B) ⟶ classifierOver.Ω HasClassifier.exists_classifier.some) : prod.map (𝟙 B) (transpose' A f) ≫ in_' A = f := sorry
+-/
+
+def powerOver.powerObject : PowerObject A where
+  pow := sorry
+  in_ := by {sorry}
+  transpose := by {sorry}
+  comm := sorry
+  uniq := sorry

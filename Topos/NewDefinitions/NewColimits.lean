@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2024 Charlie Conneen. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Charlie Conneen, Johannes Folttmann
+-/
+
 import Mathlib.CategoryTheory.Monad.Monadicity
 import Topos.NewDefinitions.NewTopos
 import Topos.HelpfulCategoryTheory.PullbackProd
@@ -13,7 +19,7 @@ namespace Topos
 
 universe u v
 variable {C}
-variable [Category.{v, u} C] [Topos C]
+variable [Category.{v, u} C] [CartesianMonoidalCategory C] [Topos C]
 
 noncomputable section
 
@@ -192,7 +198,7 @@ instance powFunctorMonadic : MonadicRightAdjoint (powFunctor C) :=
 
 instance powFunctorComparison : (Monad.comparison (powSelfAdj C)).IsEquivalence := powFunctorMonadic.eqv
 
-instance HasFiniteColimits : HasFiniteColimits C where
+instance hasFiniteColimits : HasFiniteColimits C where
   out := by {
     intros J hJ F
     have hasLimitsOfShapeOpAlgebra : HasLimitsOfShape Jᵒᵖ (powSelfAdj C).toMonad.Algebra := hasLimitsOfShape_of_hasLimitsOfShape_createsLimitsOfShape (Adjunction.toMonad (powFunctorMonadic.adj)).forget
@@ -200,4 +206,4 @@ instance HasFiniteColimits : HasFiniteColimits C where
     exact hasColimitsOfShape_of_hasLimitsOfShape_op
   }
 
-#synth HasImages C
+instance hasImages : HasImages C := EqualizerPushout_HasImages
