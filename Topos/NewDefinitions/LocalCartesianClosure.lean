@@ -144,18 +144,18 @@ def eqvOverOver : Over (mk f) ≌ Over X' where
 
 
 
-local instance {X : C} : CartesianMonoidalCategory (Over X) := cartesianMonoidalCategory X
+-- local instance {X : C} : CartesianMonoidalCategory (Over X) := cartesianMonoidalCategory X
 
-variable [Exponentiable X] [HasPullbacks C] {X' : C} (f : X ⟶ X')
+-- variable [Exponentiable X] [HasPullbacks C] {X' : C} (f : X ⟶ X')
 
---Here we get a problem, because two different definitions of product are used
+-- --Here we get a problem, because two different definitions of product are used
 
-def pullback_star_iso_components_left (A : Over X') : Limits.pullback A.hom f ≅ (mk f ⨯ A).left := by {
-  change (A ⊗ (mk f)).left ≅ _
-  sorry
-}
-variable (A : Over X')
+-- def pullback_star_iso_components_left (A : Over X') : Limits.pullback A.hom f ≅ (mk f ⨯ A).left := by {
+--   change (A ⊗ (mk f)).left ≅ _
+--   sorry
+-- }
+-- variable (A : Over X')
 
-def pullback_star_iso_components (A : Over X') : (pullback f).obj A ≅ (star (mk f) ⋙ (mk f).iteratedSliceForward).obj A := Over.isoMk (pullback_star_iso_components_left f A) (by sorry)
+-- def pullback_star_iso_components (A : Over X') : (pullback f).obj A ≅ (star (mk f) ⋙ (mk f).iteratedSliceForward).obj A := Over.isoMk (pullback_star_iso_components_left f A) (by sorry)
 
-def pullback_star_iso : (pullback f) ≅ (star (mk f) ⋙ (iteratedSliceForward _)) := NatIso.ofComponents (fun A ↦ (pullback_star_iso_components f A)) (by sorry)
+-- def pullback_star_iso : (pullback f) ≅ (star (mk f) ⋙ (iteratedSliceForward _)) := NatIso.ofComponents (fun A ↦ (pullback_star_iso_components f A)) (by sorry)
